@@ -227,30 +227,31 @@ class SubtitleProcessor:
         special_styles = set()  
         sign_keywords = {'sign', 'signs', 'cartello', 'cartelli'}
         episode_keywords = {'episode', 'ep', 'title', 'titolo'}
+        format_line = ""  # MEJORA: Inicializar format_line
 
         for line in lines:
-            line = line.strip('\n')
-            if line.startswith('['):
-                current_section = line
+            line_clean = line.strip('\n')
+            if line_clean.startswith('['):
+                current_section = line_clean
             
             if current_section in ('[Script Info]', '[Aegisub Project Garbage]'):
-                header.append(line + '\n')
+                header.append(line)
             elif current_section == '[V4+ Styles]':
-                styles.append(line + '\n')
-                if line.startswith('Style:'):
-                    style_name = line.split(',')[0].replace('Style:', '').strip().lower()
+                styles.append(line)
+                if line_clean.startswith('Style:'):
+                    style_name = line_clean.split(',')[0].replace('Style:', '').strip().lower()
                     if ('op' in style_name or 'ed' in style_name or 
                         'opening' in style_name or 'ending' in style_name or
                         any(keyword in style_name for keyword in sign_keywords) or
                         any(keyword in style_name for keyword in episode_keywords)):
                         special_styles.add(style_name)
             elif current_section == '[Events]':
-                if line.startswith('Format:'):
-                    format_line = line + '\n'  
-                elif line.strip() == '[Events]':
+                if line_clean.startswith('Format:'):
+                    format_line = line
+                elif line_clean.strip() == '[Events]':
                     pass 
                 else:
-                    events.append((len(events), line + '\n'))
+                    events.append((len(events), line))
 
         signs = {}
         dialogues = {}
