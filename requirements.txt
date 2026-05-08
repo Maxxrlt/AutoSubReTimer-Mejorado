@@ -1,0 +1,11 @@
+customtkinter
+pydub
+librosa
+numpy
+scenedetect
+opencv-python
+demucs
+pysrt
+pysubs2
+torch
+torchaudio
